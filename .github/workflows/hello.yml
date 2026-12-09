@@ -1,8 +1,8 @@
 name: superman_workflow
 
 on: 
-  push 
-  workflow_dispatch # 手动
+  push:
+  workflow_dispatch: # 手动
   # 触发事件
   # 第二个触发事件
 
