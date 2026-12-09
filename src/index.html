@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>超级个体工作台 · SOLO OS</title>
+    <meta
+      name="description"
+      content="一人公司的操作系统原型：目标、任务、内容、习惯与复盘，一屏跑完。"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff6b3d'/%3E%3Cpath d='M10 12h12M10 20h12' stroke='%230a0b0d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="rail">
+        <div class="brand">
+          <div class="brand-mark">超</div>
+          <div class="brand-text">
+            <div class="brand-name">超级个体</div>
+            <div class="brand-sub">SOLO OS</div>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav" aria-label="主导航"></nav>
+
+        <div class="rail-foot">
+          <div class="focus-box">
+            <div class="focus-head">
+              <span>深度工作</span>
+              <span class="focus-count" id="focus-sessions">0 个番茄</span>
+            </div>
+            <div class="focus-time" id="focus-time">25:00</div>
+            <div class="focus-actions">
+              <button class="btn btn-primary btn-sm" id="focus-toggle" type="button">开始</button>
+              <button class="btn btn-ghost btn-sm" id="focus-reset" type="button">重置</button>
+            </div>
+          </div>
+          <p class="rail-tip"><kbd>⌘</kbd><kbd>K</kbd> 命令面板</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-title">
+            <p class="eyebrow" id="view-eyebrow"></p>
+            <h1 id="view-title"></h1>
+            <p class="sub" id="view-sub"></p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-ghost" type="button" data-act="palette">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
+              命令
+            </button>
+            <button class="btn btn-ghost icon-btn" type="button" data-act="theme" title="切换主题" aria-label="切换主题">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <section id="view" class="view"></section>
+      </main>
+    </div>
+
+    <div class="palette" id="palette" hidden>
+      <div class="palette-panel" role="dialog" aria-modal="true" aria-label="命令面板">
+        <input
+          id="palette-input"
+          class="palette-input"
+          type="text"
+          placeholder="跳转页面、新建任务、导出数据…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <ul class="palette-list" id="palette-list"></ul>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
