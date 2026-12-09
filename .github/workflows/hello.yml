@@ -1,0 +1,19 @@
+name: superman_workflow
+
+on: 
+  push 
+  workflow_dispatch # 手动
+  # 触发事件
+  # 第二个触发事件
+
+jobs:
+  # job 名
+  auto_flow: 
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: run_auto_flow
+        # 跑什么命令
+        run: | 
+          node -v
+          ls -a
