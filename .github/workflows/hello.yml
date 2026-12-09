@@ -12,6 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      
+      - uses: actions/setup-node@v4
+        with: 
+            node-version: 20
+            cache: npm
+        
       - name: run_auto_flow
         # 跑什么命令
         run: | 
@@ -21,3 +27,39 @@ jobs:
         run: npm ci
       - name: 静态检查 
         run: npm run lint
+      - name: 单元测试
+        run: npm test
+      - name: 构建产物
+        run: npm run build
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with: 
+            name: site
+            path: dist
+            
+  deploy:
+    needs: auto_flow
+    if: github.ref == 'refs/heads/main'
+    environment: 
+        name: github-pages
+        url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps: 
+        - uses: actions/download-artifact@v4
+          with:
+            name: site
+            path: dist
+        
+        - uses: actions/configure-pages@v5
+        
+        - uses: actions/upload-pages-artifact@v3
+          with:
+            path: dist
+            
+        - uses: actions/deploy-pages@v4
+          id: deployment
+# 权限
+permissions:
+    contents: read
+    pages: write
+    id-token: write
