@@ -1,0 +1,6 @@
+# 让 Windows 与 Linux 工作区保持一致：文本文件统一用 LF
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
